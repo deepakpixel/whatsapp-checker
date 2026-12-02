@@ -62,6 +62,8 @@ curl -X POST "https://<your-vercel-domain>.vercel.app/api/check" \
 
 #### Response (`200 OK`):
 
+Every result keeps `url`, `canonical`, `status`, `groupName`, `details`, and `httpStatus`, and adds diagnostics: `reasonCode`, `statusText`, `finalUrl`, `redirected`, `matchedMarker`, `pageTitle`, `ogTitle` (≤200 chars), `htmlLength`, `error`, `durationMs`, `checkedAt`. `htmlSnippet` (first ≤300 chars of stripped text) is present only when `status` is not `VALID`. `reasonCode` is the rule that fired (`HAS_GROUP_NAME`, `BAD_URL_FORMAT`, `HTTP_404_410`, `BAD_MARKER`, `NO_GROUP_NAME`, `RATE_LIMITED_OR_BLOCKED`, `INCONCLUSIVE`, `TIMEOUT`, `FETCH_ERROR`). The field is `reasonCode`, not `reason`, so existing callers that prefer `body.reason` over `details` keep the human-readable `details` string.
+
 ```json
 {
   "ok": true,
@@ -79,7 +81,18 @@ curl -X POST "https://<your-vercel-domain>.vercel.app/api/check" \
       "status": "VALID",
       "groupName": "15 Nov (Sunday) - 11 AM | Social Media Income Mastery...",
       "details": "Active WhatsApp group invite",
-      "httpStatus": 200
+      "httpStatus": 200,
+      "reasonCode": "HAS_GROUP_NAME",
+      "statusText": "OK",
+      "finalUrl": "https://chat.whatsapp.com/JHdKYcFChmA81NlsFpz89P",
+      "redirected": false,
+      "matchedMarker": null,
+      "pageTitle": "WhatsApp Group Invite",
+      "ogTitle": "15 Nov (Sunday) - 11 AM | Social Media Income Mastery...",
+      "htmlLength": 48210,
+      "error": null,
+      "durationMs": 840,
+      "checkedAt": "2026-11-03T07:45:00.120Z"
     },
     {
       "url": "https://chat.whatsapp.com/HEwjm2ykp5k2D8Mc4TBFor",
@@ -87,7 +100,18 @@ curl -X POST "https://<your-vercel-domain>.vercel.app/api/check" \
       "status": "VALID",
       "groupName": "5th Nov - 12 PM | Acharaya Pankit Goyal Ji || Masterclass",
       "details": "Active WhatsApp group invite",
-      "httpStatus": 200
+      "httpStatus": 200,
+      "reasonCode": "HAS_GROUP_NAME",
+      "statusText": "OK",
+      "finalUrl": "https://chat.whatsapp.com/HEwjm2ykp5k2D8Mc4TBFor",
+      "redirected": false,
+      "matchedMarker": null,
+      "pageTitle": "WhatsApp Group Invite",
+      "ogTitle": "5th Nov - 12 PM | Acharaya Pankit Goyal Ji || Masterclass",
+      "htmlLength": 45102,
+      "error": null,
+      "durationMs": 790,
+      "checkedAt": "2026-11-03T07:45:00.210Z"
     },
     {
       "url": "https://chat.whatsapp.com/BwzqpuQALQCLsOTQwbJQpO",
@@ -95,7 +119,19 @@ curl -X POST "https://<your-vercel-domain>.vercel.app/api/check" \
       "status": "INVALID",
       "groupName": "",
       "details": "Invite page loaded without a group/community name (link revoked or expired)",
-      "httpStatus": 200
+      "httpStatus": 200,
+      "reasonCode": "NO_GROUP_NAME",
+      "statusText": "OK",
+      "finalUrl": "https://chat.whatsapp.com/BwzqpuQALQCLsOTQwbJQpO",
+      "redirected": false,
+      "matchedMarker": null,
+      "pageTitle": "WhatsApp Group Invite",
+      "ogTitle": "WhatsApp Group Invite",
+      "htmlLength": 12040,
+      "htmlSnippet": "WhatsApp Group Invite group chat invite open app continue to whatsapp web",
+      "error": null,
+      "durationMs": 610,
+      "checkedAt": "2026-11-03T07:45:00.400Z"
     }
   ]
 }
@@ -120,7 +156,18 @@ curl -s "https://<your-vercel-domain>.vercel.app/api/check?url=https://chat.what
   "status": "VALID",
   "groupName": "15 Nov (Sunday) - 11 AM | Social Media Income Mastery...",
   "details": "Active WhatsApp group invite",
-  "httpStatus": 200
+  "httpStatus": 200,
+  "reasonCode": "HAS_GROUP_NAME",
+  "statusText": "OK",
+  "finalUrl": "https://chat.whatsapp.com/JHdKYcFChmA81NlsFpz89P",
+  "redirected": false,
+  "matchedMarker": null,
+  "pageTitle": "WhatsApp Group Invite",
+  "ogTitle": "15 Nov (Sunday) - 11 AM | Social Media Income Mastery...",
+  "htmlLength": 48210,
+  "error": null,
+  "durationMs": 840,
+  "checkedAt": "2026-11-03T07:45:00.120Z"
 }
 ```
 

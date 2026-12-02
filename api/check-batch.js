@@ -1,6 +1,30 @@
 import { isAuthorized } from "../lib/auth.js";
 import { canonicalWhatsAppLink, checkBatchUrls, checkWhatsApp, mapLimit } from "../lib/checker.js";
 
+function checkerHealth(r, status, fallback = {}) {
+  const health = {
+    status,
+    details: fallback.details ?? r?.details ?? "",
+    groupName: r?.groupName || "",
+    reasonCode: r?.reasonCode ?? fallback.reasonCode ?? "",
+    httpStatus: r?.httpStatus ?? 0,
+    statusText: r?.statusText || "",
+    finalUrl: r?.finalUrl || "",
+    redirected: Boolean(r?.redirected),
+    matchedMarker: r?.matchedMarker ?? null,
+    pageTitle: r?.pageTitle || "",
+    ogTitle: r?.ogTitle || "",
+    htmlLength: r?.htmlLength ?? 0,
+    ...((r && Object.prototype.hasOwnProperty.call(r, "htmlSnippet")) || !r
+      ? { htmlSnippet: r?.htmlSnippet ?? "" }
+      : {}),
+    error: r?.error ?? null,
+    durationMs: r?.durationMs ?? 0,
+    checkedAt: r?.checkedAt || new Date().toISOString(),
+  };
+  return health;
+}
+
 export default async function handler(req, res) {
   // CORS Preflight
   if (req.method === "OPTIONS") {
@@ -84,11 +108,10 @@ export default async function handler(req, res) {
       return {
         id: c.id,
         creator: c.creator,
-        health: {
-          status: "UNKNOWN",
+        health: checkerHealth(null, "UNKNOWN", {
           details: "No WhatsApp invite link provided",
-          groupName: "",
-        },
+          reasonCode: "BAD_URL_FORMAT",
+        }),
       };
     }
     const status = r?.status === "INVALID" ? "INVALID / RESET" : (r?.status || "UNKNOWN");
@@ -96,11 +119,7 @@ export default async function handler(req, res) {
       id: c.id,
       creator: c.creator,
       communityLink: c.link,
-      health: {
-        status,
-        details: r?.details || "",
-        groupName: r?.groupName || "",
-      },
+      health: checkerHealth(r, status),
     };
   });
 
