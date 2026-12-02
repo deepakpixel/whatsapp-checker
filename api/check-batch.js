@@ -6,7 +6,7 @@ function checkerHealth(r, status, fallback = {}) {
     status,
     details: fallback.details ?? r?.details ?? "",
     groupName: r?.groupName || "",
-    reason: r?.reason ?? fallback.reason ?? "",
+    reasonCode: r?.reasonCode ?? fallback.reasonCode ?? "",
     httpStatus: r?.httpStatus ?? 0,
     statusText: r?.statusText || "",
     finalUrl: r?.finalUrl || "",
@@ -110,7 +110,7 @@ export default async function handler(req, res) {
         creator: c.creator,
         health: checkerHealth(null, "UNKNOWN", {
           details: "No WhatsApp invite link provided",
-          reason: "BAD_URL_FORMAT",
+          reasonCode: "BAD_URL_FORMAT",
         }),
       };
     }
